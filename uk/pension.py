@@ -245,10 +245,13 @@ def calculate_salary_sacrifice(
           "currency": "GBP",
         }
     """
-    try:
-        from tax_rules import calculate_marginal_rate, get_tax_year_rules
+    try:  # package-relative first: a flat `tax_rules` may already be another country's
+        from .tax_rules import calculate_marginal_rate, get_tax_year_rules
     except ImportError:
-        from locales.uk.tax_rules import calculate_marginal_rate, get_tax_year_rules
+        try:
+            from tax_rules import calculate_marginal_rate, get_tax_year_rules
+        except ImportError:
+            from locales.uk.tax_rules import calculate_marginal_rate, get_tax_year_rules
 
     rules = get_tax_year_rules(tax_year)
     new_gross = gross_salary - sacrifice_amount
