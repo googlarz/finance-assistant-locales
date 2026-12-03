@@ -1,0 +1,965 @@
+{
+  "locale": "ca",
+  "locale_name": "Canada",
+  "last_reviewed": "2026-12-02",
+  "rules": {
+    "federal_brackets_2024": {
+      "value": [
+        55867.0,
+        111733.0,
+        173205.0,
+        246752.0
+      ],
+      "bottom_rate": 0.15,
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/canadian-income-tax-rates-individuals-current-previous-years.html",
+      "verified_date": "2026-12-02",
+      "confidence": "Definitive",
+      "notes": "2024 federal brackets (4.7% indexation): 15% up to $55,867; 20.5% to $111,733; 26% to $173,205; 29% to $246,752; 33% over $246,752."
+    },
+    "federal_brackets_2025": {
+      "value": [
+        57375.0,
+        114750.0,
+        177882.0,
+        253414.0
+      ],
+      "bottom_rate": 0.145,
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/canadian-income-tax-rates-individuals-current-previous-years.html",
+      "verified_date": "2026-12-02",
+      "confidence": "Definitive",
+      "notes": "2025 federal brackets (2.7% indexation): 14.5% blended lowest rate (reduced from 15% to 14% effective July 1, 2025) up to $57,375; 20.5% to $114,750; 26% to $177,882; 29% to $253,414; 33% over $253,414."
+    },
+    "federal_brackets_2026": {
+      "value": [
+        58523.0,
+        117045.0,
+        181440.0,
+        258482.0
+      ],
+      "bottom_rate": 0.14,
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/canadian-income-tax-rates-individuals-current-previous-years.html",
+      "verified_date": "2026-12-02",
+      "confidence": "Definitive",
+      "notes": "2026 federal brackets (2.0% indexation): 14.0% lowest rate up to $58,523; 20.5% to $117,045; 26% to $181,440; 29% to $258,482; 33% over $258,482."
+    },
+    "federal_bpa": {
+      "values": {
+        "2024": {
+          "max": 15705.0,
+          "min": 14156.0
+        },
+        "2025": {
+          "max": 16129.0,
+          "min": 14538.0
+        },
+        "2026": {
+          "max": 16452.0,
+          "min": 14829.0
+        }
+      },
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html",
+      "verified_date": "2026-12-02",
+      "confidence": "Definitive",
+      "notes": "Federal Basic Personal Amount tapers linearly from max to min between the 29% and 33% bracket thresholds based on Line 23600 net income."
+    },
+    "canada_employment_amount": {
+      "values": {
+        "2024": 1433.0,
+        "2025": 1471.0,
+        "2026": 1501.0
+      },
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-31260-canada-employment-amount.html",
+      "verified_date": "2026-12-02",
+      "confidence": "Definitive",
+      "notes": "Line 31260 Canada Employment Amount max for employees."
+    },
+    "disability_amount_line_31600": {
+      "values": {
+        "2024": 9872.0,
+        "2025": 10138.0,
+        "2026": 10341.0
+      },
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/segments/tax-credits-deductions-persons-disabilities/disability-tax-credit.html",
+      "verified_date": "2026-12-02",
+      "confidence": "Definitive",
+      "notes": "Line 31600 Federal Disability Amount (adult base). Requires approved Form T2201."
+    },
+    "rrsp_dollar_limit": {
+      "values": {
+        "2024": 31560.0,
+        "2025": 32490.0,
+        "2026": 33810.0
+      },
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html",
+      "verified_date": "2026-12-02",
+      "confidence": "Definitive",
+      "notes": "Annual RRSP dollar limit (lesser of 18% of prior-year earned income or dollar limit)."
+    },
+    "tfsa_limit": {
+      "values": {
+        "2024": 7000.0,
+        "2025": 7000.0,
+        "2026": 7000.0
+      },
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html",
+      "verified_date": "2026-12-02",
+      "confidence": "Definitive",
+      "notes": "TFSA annual dollar limit."
+    },
+    "fhsa_limit": {
+      "values": {
+        "2024": 8000.0,
+        "2025": 8000.0,
+        "2026": 8000.0
+      },
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account.html",
+      "verified_date": "2026-12-02",
+      "confidence": "Definitive",
+      "notes": "FHSA annual contribution deduction limit (Line 20805; $40,000 lifetime)."
+    },
+    "cpp_and_cpp2": {
+      "values": {
+        "2024": {
+          "ympe": 68500.0,
+          "yampe": 73200.0,
+          "rate": 0.0595,
+          "max": 3867.5,
+          "cpp2_max": 188.0
+        },
+        "2025": {
+          "ympe": 71300.0,
+          "yampe": 81200.0,
+          "rate": 0.0595,
+          "max": 4034.1,
+          "cpp2_max": 396.0
+        },
+        "2026": {
+          "ympe": 74600.0,
+          "yampe": 85000.0,
+          "rate": 0.0595,
+          "max": 4230.45,
+          "cpp2_max": 416.0
+        }
+      },
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html",
+      "verified_date": "2026-12-02",
+      "confidence": "Definitive",
+      "notes": "Basic exemption $3,500; 4.95% base NRTC + 1.00% enhanced Line 22215 deduction; CPP2 4.0% (100% Line 22215 deduction)."
+    },
+    "qpp_and_qpp2": {
+      "values": {
+        "2024": {
+          "rate": 0.064,
+          "max": 4160.0,
+          "qpp2_max": 188.0
+        },
+        "2025": {
+          "rate": 0.064,
+          "max": 4339.2,
+          "qpp2_max": 396.0
+        },
+        "2026": {
+          "rate": 0.063,
+          "max": 4479.3,
+          "qpp2_max": 416.0
+        }
+      },
+      "source_url": "https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/calculating-source-deductions-and-employer-contributions/quebec-pension-plan-contributions/",
+      "verified_date": "2026-12-02",
+      "confidence": "Definitive",
+      "notes": "Basic exemption $3,500; MPE/YAMPE match CPP. Enhanced 1.00% + QPP2 4.0% deductible (Line 22215/248)."
+    },
+    "ei_premiums": {
+      "values": {
+        "2024": {
+          "max_insurable": 63200.0,
+          "rate": 0.0166,
+          "max": 1049.12,
+          "qc_rate": 0.0132,
+          "qc_max": 834.24
+        },
+        "2025": {
+          "max_insurable": 65700.0,
+          "rate": 0.0164,
+          "max": 1077.48,
+          "qc_rate": 0.0131,
+          "qc_max": 860.67
+        },
+        "2026": {
+          "max_insurable": 68900.0,
+          "rate": 0.0163,
+          "max": 1123.07,
+          "qc_rate": 0.013,
+          "qc_max": 895.7
+        }
+      },
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/employment-insurance-ei/ei-premium-rates-maximums.html",
+      "verified_date": "2026-12-02",
+      "confidence": "Definitive",
+      "notes": "Employer premium = 1.4x employee rate. Quebec rate reduced for QPIP."
+    },
+    "qpip_premiums": {
+      "values": {
+        "2024": {
+          "max_insurable": 94000.0,
+          "rate": 0.00494,
+          "max": 464.36
+        },
+        "2025": {
+          "max_insurable": 98000.0,
+          "rate": 0.00494,
+          "max": 484.12
+        },
+        "2026": {
+          "max_insurable": 103000.0,
+          "rate": 0.0043,
+          "max": 442.9
+        }
+      },
+      "source_url": "https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/calculating-source-deductions-and-employer-contributions/quebec-parental-insurance-plan-premiums/",
+      "verified_date": "2026-12-02",
+      "confidence": "Definitive",
+      "notes": "Quebec Parental Insurance Plan employee premiums (eligible for federal Line 31205 NRTC)."
+    },
+    "province_ab": {
+      "values": {
+        "2024": {
+          "bpa": 21885.0,
+          "brackets_to": [
+            148269.0,
+            177922.0,
+            237230.0,
+            355845.0
+          ],
+          "rates": [
+            0.1,
+            0.12,
+            0.13,
+            0.14,
+            0.15
+          ]
+        },
+        "2025": {
+          "bpa": 22323.0,
+          "brackets_to": [
+            60000.0,
+            151234.0,
+            181481.0,
+            241974.0,
+            362961.0
+          ],
+          "rates": [
+            0.08,
+            0.1,
+            0.12,
+            0.13,
+            0.14,
+            0.15
+          ]
+        },
+        "2026": {
+          "bpa": 22769.0,
+          "brackets_to": [
+            61200.0,
+            154259.0,
+            185111.0,
+            246813.0,
+            370220.0
+          ],
+          "rates": [
+            0.08,
+            0.1,
+            0.12,
+            0.13,
+            0.14,
+            0.15
+          ]
+        }
+      },
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/canadian-income-tax-rates-individuals-current-previous-years.html",
+      "verified_date": "2026-12-02",
+      "confidence": "Definitive",
+      "notes": "Alberta introduced an 8% bottom bracket on the first $60,000 in 2025 (indexed to $61,200 in 2026). Top rate 15%."
+    },
+    "province_bc": {
+      "values": {
+        "2024": {
+          "bpa": 12580.0,
+          "brackets_to": [
+            47937.0,
+            95875.0,
+            110076.0,
+            133664.0,
+            181232.0,
+            252752.0
+          ],
+          "rates": [
+            0.0506,
+            0.077,
+            0.105,
+            0.1229,
+            0.147,
+            0.168,
+            0.205
+          ],
+          "tax_reduction_max": 547.0,
+          "tax_reduction_start": 24338.0
+        },
+        "2025": {
+          "bpa": 12932.0,
+          "brackets_to": [
+            49279.0,
+            98560.0,
+            113158.0,
+            137407.0,
+            186306.0,
+            259829.0
+          ],
+          "rates": [
+            0.0506,
+            0.077,
+            0.105,
+            0.1229,
+            0.147,
+            0.168,
+            0.205
+          ],
+          "tax_reduction_max": 562.0,
+          "tax_reduction_start": 25020.0
+        },
+        "2026": {
+          "bpa": 13216.0,
+          "brackets_to": [
+            50363.0,
+            100728.0,
+            115648.0,
+            140430.0,
+            190405.0,
+            265545.0
+          ],
+          "rates": [
+            0.056,
+            0.077,
+            0.105,
+            0.1229,
+            0.147,
+            0.168,
+            0.205
+          ],
+          "tax_reduction_max": 690.0,
+          "tax_reduction_start": 25570.0
+        }
+      },
+      "source_url": "https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/tax-rates",
+      "verified_date": "2026-12-02",
+      "confidence": "Definitive",
+      "notes": "BC Budget 2026 increased the lowest rate to 5.60% and the BC Tax Reduction max to $690 (phase-out rate 3.56%)."
+    },
+    "province_mb": {
+      "values": {
+        "2024": {
+          "bpa": 15780.0,
+          "brackets_to": [
+            47000.0,
+            100000.0
+          ],
+          "rates": [
+            0.108,
+            0.1275,
+            0.174
+          ]
+        },
+        "2025": {
+          "bpa": 15780.0,
+          "brackets_to": [
+            47000.0,
+            100000.0
+          ],
+          "rates": [
+            0.108,
+            0.1275,
+            0.174
+          ]
+        },
+        "2026": {
+          "bpa": 15780.0,
+          "brackets_to": [
+            47000.0,
+            100000.0
+          ],
+          "rates": [
+            0.108,
+            0.1275,
+            0.174
+          ]
+        }
+      },
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/canadian-income-tax-rates-individuals-current-previous-years.html",
+      "verified_date": "2026-12-02",
+      "confidence": "Definitive",
+      "notes": "Manitoba brackets ($47k/$100k) and BPA ($15,780) frozen for 2024-2026; BPA phases out between $200,000 and $400,000 starting 2025."
+    },
+    "province_nb": {
+      "values": {
+        "2024": {
+          "bpa": 13044.0,
+          "brackets_to": [
+            49958.0,
+            99916.0,
+            185064.0
+          ],
+          "rates": [
+            0.094,
+            0.14,
+            0.16,
+            0.195
+          ]
+        },
+        "2025": {
+          "bpa": 13396.0,
+          "brackets_to": [
+            51306.0,
+            102614.0,
+            190060.0
+          ],
+          "rates": [
+            0.094,
+            0.14,
+            0.16,
+            0.195
+          ]
+        },
+        "2026": {
+          "bpa": 13664.0,
+          "brackets_to": [
+            52333.0,
+            104666.0,
+            193861.0
+          ],
+          "rates": [
+            0.094,
+            0.14,
+            0.16,
+            0.195
+          ]
+        }
+      },
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/canadian-income-tax-rates-individuals-current-previous-years.html",
+      "verified_date": "2026-12-02",
+      "confidence": "Definitive",
+      "notes": "New Brunswick rates 9.4%/14%/16%/19.5%."
+    },
+    "province_nl": {
+      "values": {
+        "2024": {
+          "bpa": 10818.0,
+          "brackets_to": [
+            43198.0,
+            86395.0,
+            154244.0,
+            215943.0,
+            275870.0,
+            551739.0,
+            1103478.0
+          ],
+          "rates": [
+            0.087,
+            0.145,
+            0.158,
+            0.178,
+            0.198,
+            0.208,
+            0.213,
+            0.218
+          ]
+        },
+        "2025": {
+          "bpa": 11067.0,
+          "brackets_to": [
+            44192.0,
+            88382.0,
+            157792.0,
+            220910.0,
+            282214.0,
+            564429.0,
+            1128858.0
+          ],
+          "rates": [
+            0.087,
+            0.145,
+            0.158,
+            0.178,
+            0.198,
+            0.208,
+            0.213,
+            0.218
+          ]
+        },
+        "2026": {
+          "bpa": 13094.0,
+          "brackets_to": [
+            44678.0,
+            89354.0,
+            159528.0,
+            223340.0,
+            285319.0,
+            570638.0,
+            1141275.0
+          ],
+          "rates": [
+            0.087,
+            0.145,
+            0.158,
+            0.178,
+            0.198,
+            0.208,
+            0.213,
+            0.218
+          ]
+        }
+      },
+      "source_url": "https://www.gov.nl.ca/fin/tax-programs-incentives/personal/personal-income-tax/",
+      "verified_date": "2026-12-02",
+      "confidence": "Definitive",
+      "notes": "Newfoundland and Labrador 8 brackets (8.7% to 21.8%). 2026 statutory full-year BPA is $13,094 (not the $15,000 July payroll prorated figure)."
+    },
+    "province_ns": {
+      "values": {
+        "2024": {
+          "bpa": 11481.0,
+          "brackets_to": [
+            29590.0,
+            59180.0,
+            93000.0,
+            150000.0
+          ],
+          "rates": [
+            0.0879,
+            0.1495,
+            0.1667,
+            0.175,
+            0.21
+          ]
+        },
+        "2025": {
+          "bpa": 11744.0,
+          "brackets_to": [
+            30507.0,
+            61015.0,
+            95883.0,
+            154650.0
+          ],
+          "rates": [
+            0.0879,
+            0.1495,
+            0.1667,
+            0.175,
+            0.21
+          ]
+        },
+        "2026": {
+          "bpa": 11932.0,
+          "brackets_to": [
+            30995.0,
+            61991.0,
+            97417.0,
+            157124.0
+          ],
+          "rates": [
+            0.0879,
+            0.1495,
+            0.1667,
+            0.175,
+            0.21
+          ]
+        }
+      },
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/canadian-income-tax-rates-individuals-current-previous-years.html",
+      "verified_date": "2026-12-02",
+      "confidence": "Definitive",
+      "notes": "Nova Scotia rates 8.79%/14.95%/16.67%/17.5%/21%. Brackets and BPA indexed starting 2025."
+    },
+    "province_nt": {
+      "values": {
+        "2024": {
+          "bpa": 17373.0,
+          "brackets_to": [
+            50597.0,
+            101198.0,
+            164525.0
+          ],
+          "rates": [
+            0.059,
+            0.086,
+            0.122,
+            0.1405
+          ]
+        },
+        "2025": {
+          "bpa": 17842.0,
+          "brackets_to": [
+            51964.0,
+            103930.0,
+            168967.0
+          ],
+          "rates": [
+            0.059,
+            0.086,
+            0.122,
+            0.1405
+          ]
+        },
+        "2026": {
+          "bpa": 18198.0,
+          "brackets_to": [
+            53003.0,
+            106009.0,
+            172346.0
+          ],
+          "rates": [
+            0.059,
+            0.086,
+            0.122,
+            0.1405
+          ]
+        }
+      },
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/canadian-income-tax-rates-individuals-current-previous-years.html",
+      "verified_date": "2026-12-02",
+      "confidence": "Definitive",
+      "notes": "Northwest Territories rates 5.9%/8.6%/12.2%/14.05%."
+    },
+    "province_nu": {
+      "values": {
+        "2024": {
+          "bpa": 18767.0,
+          "brackets_to": [
+            53268.0,
+            106537.0,
+            173205.0
+          ],
+          "rates": [
+            0.04,
+            0.07,
+            0.09,
+            0.115
+          ]
+        },
+        "2025": {
+          "bpa": 19274.0,
+          "brackets_to": [
+            54707.0,
+            109413.0,
+            177881.0
+          ],
+          "rates": [
+            0.04,
+            0.07,
+            0.09,
+            0.115
+          ]
+        },
+        "2026": {
+          "bpa": 19659.0,
+          "brackets_to": [
+            55801.0,
+            111602.0,
+            181439.0
+          ],
+          "rates": [
+            0.04,
+            0.07,
+            0.09,
+            0.115
+          ]
+        }
+      },
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/canadian-income-tax-rates-individuals-current-previous-years.html",
+      "verified_date": "2026-12-02",
+      "confidence": "Definitive",
+      "notes": "Nunavut rates 4%/7%/9%/11.5%."
+    },
+    "province_on": {
+      "values": {
+        "2024": {
+          "bpa": 12399.0,
+          "brackets_to": [
+            51446.0,
+            102894.0,
+            150000.0,
+            220000.0
+          ],
+          "rates": [
+            0.0505,
+            0.0915,
+            0.1116,
+            0.1216,
+            0.1316
+          ],
+          "surtax_t1": 5554.0,
+          "surtax_t2": 7108.0,
+          "tax_reduction_basic": 286.0
+        },
+        "2025": {
+          "bpa": 12747.0,
+          "brackets_to": [
+            52886.0,
+            105775.0,
+            150000.0,
+            220000.0
+          ],
+          "rates": [
+            0.0505,
+            0.0915,
+            0.1116,
+            0.1216,
+            0.1316
+          ],
+          "surtax_t1": 5710.0,
+          "surtax_t2": 7307.0,
+          "tax_reduction_basic": 294.0
+        },
+        "2026": {
+          "bpa": 12989.0,
+          "brackets_to": [
+            53891.0,
+            107785.0,
+            150000.0,
+            220000.0
+          ],
+          "rates": [
+            0.0505,
+            0.0915,
+            0.1116,
+            0.1216,
+            0.1316
+          ],
+          "surtax_t1": 5818.0,
+          "surtax_t2": 7446.0,
+          "tax_reduction_basic": 300.0
+        }
+      },
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/canadian-income-tax-rates-individuals-current-previous-years.html",
+      "verified_date": "2026-12-02",
+      "confidence": "Definitive",
+      "notes": "Ontario rates 5.05%/9.15%/11.16%/12.16%/13.16%; surtax 20%/36%; OHP graduated up to $900."
+    },
+    "province_pe": {
+      "values": {
+        "2024": {
+          "bpa": 13500.0,
+          "brackets_to": [
+            32656.0,
+            64313.0,
+            105000.0,
+            140000.0
+          ],
+          "rates": [
+            0.0965,
+            0.1363,
+            0.1665,
+            0.18,
+            0.1875
+          ]
+        },
+        "2025": {
+          "bpa": 14650.0,
+          "brackets_to": [
+            33328.0,
+            64656.0,
+            105000.0,
+            140000.0
+          ],
+          "rates": [
+            0.095,
+            0.1347,
+            0.166,
+            0.1762,
+            0.19
+          ]
+        },
+        "2026": {
+          "bpa": 15000.0,
+          "brackets_to": [
+            33928.0,
+            65820.0,
+            106890.0,
+            142520.0,
+            200000.0
+          ],
+          "rates": [
+            0.095,
+            0.1347,
+            0.166,
+            0.1762,
+            0.19,
+            0.2
+          ]
+        }
+      },
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/canadian-income-tax-rates-individuals-current-previous-years.html",
+      "verified_date": "2026-12-02",
+      "confidence": "Definitive",
+      "notes": "PEI Budget 2026 added a 20.0% top bracket over $200,000 and set BPA to $15,000."
+    },
+    "province_qc": {
+      "values": {
+        "2024": {
+          "bpa": 18056.0,
+          "brackets_to": [
+            51780.0,
+            103545.0,
+            126000.0
+          ],
+          "rates": [
+            0.14,
+            0.19,
+            0.24,
+            0.2575
+          ],
+          "worker_deduction_max": 1380.0
+        },
+        "2025": {
+          "bpa": 18571.0,
+          "brackets_to": [
+            53255.0,
+            106495.0,
+            129590.0
+          ],
+          "rates": [
+            0.14,
+            0.19,
+            0.24,
+            0.2575
+          ],
+          "worker_deduction_max": 1420.0
+        },
+        "2026": {
+          "bpa": 18952.0,
+          "brackets_to": [
+            54345.0,
+            108680.0,
+            132245.0
+          ],
+          "rates": [
+            0.14,
+            0.19,
+            0.24,
+            0.2575
+          ],
+          "worker_deduction_max": 1450.0
+        }
+      },
+      "source_url": "https://www.revenuquebec.ca/en/citizens/income-tax-return/completing-your-income-tax-return/income-tax-rates/",
+      "verified_date": "2026-12-02",
+      "confidence": "Definitive",
+      "notes": "Quebec rates 14%/19%/24%/25.75% with 16.5% federal abatement; 2026 uses Revenu Quebec 2.05% indexation. TP-1 Line 201 Deduction for Workers (6% up to cap) and Line 350 BPA."
+    },
+    "province_sk": {
+      "values": {
+        "2024": {
+          "bpa": 18491.0,
+          "brackets_to": [
+            52057.0,
+            148734.0
+          ],
+          "rates": [
+            0.105,
+            0.125,
+            0.145
+          ]
+        },
+        "2025": {
+          "bpa": 19491.0,
+          "brackets_to": [
+            53463.0,
+            152750.0
+          ],
+          "rates": [
+            0.105,
+            0.125,
+            0.145
+          ]
+        },
+        "2026": {
+          "bpa": 20381.0,
+          "brackets_to": [
+            54532.0,
+            155805.0
+          ],
+          "rates": [
+            0.105,
+            0.125,
+            0.145
+          ]
+        }
+      },
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/canadian-income-tax-rates-individuals-current-previous-years.html",
+      "verified_date": "2026-12-02",
+      "confidence": "Definitive",
+      "notes": "Saskatchewan rates 10.5%/12.5%/14.5%; 2025-2026 BPA includes +$500/yr Saskatchewan Affordability Act increase."
+    },
+    "province_yt": {
+      "values": {
+        "2024": {
+          "bpa": 15705.0,
+          "brackets_to": [
+            55867.0,
+            111733.0,
+            173205.0,
+            500000.0
+          ],
+          "rates": [
+            0.064,
+            0.09,
+            0.109,
+            0.128,
+            0.15
+          ]
+        },
+        "2025": {
+          "bpa": 16129.0,
+          "brackets_to": [
+            57375.0,
+            114750.0,
+            177882.0,
+            500000.0
+          ],
+          "rates": [
+            0.064,
+            0.09,
+            0.109,
+            0.128,
+            0.15
+          ]
+        },
+        "2026": {
+          "bpa": 16452.0,
+          "brackets_to": [
+            58523.0,
+            117045.0,
+            181440.0,
+            500000.0
+          ],
+          "rates": [
+            0.064,
+            0.09,
+            0.109,
+            0.128,
+            0.15
+          ]
+        }
+      },
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/canadian-income-tax-rates-individuals-current-previous-years.html",
+      "verified_date": "2026-12-02",
+      "confidence": "Definitive",
+      "notes": "Yukon rates 6.4%/9%/10.9%/12.8%/15% (top bracket >$500k); lower brackets, BPA taper, and CEA mirror federal thresholds."
+    },
+    "filing_deadlines": {
+      "source_url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/important-dates-individuals.html",
+      "verified_date": "2026-12-02",
+      "confidence": "Definitive",
+      "notes": "Standard T1 filing & payment: Apr 30. Self-employed filing: Jun 15 (Jun 16 in 2025 due to Sunday). RRSP 60-day deadline: Mar 3, 2025 (2024 TY), Mar 2, 2026 (2025 TY), Mar 1, 2027 (2026 TY). Quarterly instalments: Mar 15, Jun 15, Sep 15, Dec 15."
+    }
+  }
+}

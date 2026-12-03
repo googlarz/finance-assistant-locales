@@ -1,0 +1,227 @@
+[
+  {
+    "id": "ca_2024_on_single_60k_employed",
+    "description": "Single Ontario employee, $60,000 gross, 2024",
+    "source": {
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/archived-general-income-tax-benefit-package-2024/ontario.html",
+      "description": "CRA 2024 T1 Federal Tax (5000-S1) & Form ON428 statutory hand-calculation",
+      "accessed": "2026-12-02"
+    },
+    "year": 2024,
+    "locale": "ca",
+    "inputs": {
+      "gross_annual_income": 60000,
+      "employment_type": "employed",
+      "province": "ON"
+    },
+    "expected": {
+      "federal_tax": 5972,
+      "provincial_tax": 3111,
+      "tax": 9083,
+      "cpp_employee": 3362,
+      "ei_employee": 996,
+      "tolerance_abs": 5
+    },
+    "notes": "CPP = (60,000 - 3,500) * 5.95% = 3,361.75 (base 4.95% = 2,796.75 NRTC; enhanced 1% = 565.00 Line 22215 deduction). EI = 60,000 * 1.66% = 996.00. Taxable = 60,000 - 565 = 59,435. Fed gross = 55,867*15% + 3,568*20.5% = 9,111.49; Fed NRTC = (15,705+1,433+2,796.75+996)*15% = 3,139.61; Fed net = 5,971.88. ON gross = 51,446*5.05% + 7,989*9.15% = 3,329.02; ON NRTC = (12,399+2,796.75+996)*5.05% = 817.68; Basic ON = 2,511.33 + OHP 600 = 3,111.33."
+  },
+  {
+    "id": "ca_2024_bc_single_75k_employed",
+    "description": "Single British Columbia employee, $75,000 gross, 2024 (CPP + CPP2)",
+    "source": {
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/archived-general-income-tax-benefit-package-2024/british-columbia.html",
+      "description": "CRA 2024 T1 Federal Tax (5000-S1) & Form BC428 statutory hand-calculation",
+      "accessed": "2026-12-02"
+    },
+    "year": 2024,
+    "locale": "ca",
+    "inputs": {
+      "gross_annual_income": 75000,
+      "employment_type": "employed",
+      "province": "BC"
+    },
+    "expected": {
+      "federal_tax": 8920,
+      "provincial_tax": 3593,
+      "tax": 12512,
+      "cpp_employee": 4056,
+      "ei_employee": 1049,
+      "tolerance_abs": 5
+    },
+    "notes": "CPP = (68,500 - 3,500)*5.95% = 3,867.50 (base 3,217.50; enhanced 650.00). CPP2 = (73,200 - 68,500)*4% = 188.00. Line 22215 deduction = 838.00. EI = 63,200*1.66% = 1,049.12. Taxable = 74,162. Fed = 55,867*15% + 18,295*20.5% - (15,705+1,433+3,217.50+1,049.12)*15% = 12,130.53 - 3,210.69 = 8,919.83. BC = 47,937*5.06% + 26,225*7.7% - (12,580+3,217.50+1,049.12)*5.06% = 4,444.94 - 852.44 = 3,592.50."
+  },
+  {
+    "id": "ca_2024_ab_single_100k_employed",
+    "description": "Single Alberta employee, $100,000 gross, 2024",
+    "source": {
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/archived-general-income-tax-benefit-package-2024/alberta.html",
+      "description": "CRA 2024 T1 Federal Tax (5000-S1) & Form AB428 statutory hand-calculation",
+      "accessed": "2026-12-02"
+    },
+    "year": 2024,
+    "locale": "ca",
+    "inputs": {
+      "gross_annual_income": 100000,
+      "employment_type": "employed",
+      "province": "AB"
+    },
+    "expected": {
+      "federal_tax": 14045,
+      "provincial_tax": 7301,
+      "tax": 21346,
+      "cpp_employee": 4056,
+      "ei_employee": 1049,
+      "tolerance_abs": 5
+    },
+    "notes": "CPP+CPP2 = 4,055.50 (Line 22215 deduction = 838.00; base NRTC = 3,217.50). EI = 1,049.12. Taxable = 99,162. Fed = 55,867*15% + 43,295*20.5% - 3,210.69 = 14,044.83. AB = 99,162*10% - (21,885+3,217.50+1,049.12)*10% = 9,916.20 - 2,615.16 = 7,301.04."
+  },
+  {
+    "id": "ca_2024_on_single_150k_surtax_ohp",
+    "description": "Single Ontario employee, $150,000 gross, 2024 (Ontario surtax + OHP)",
+    "source": {
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/archived-general-income-tax-benefit-package-2024/ontario.html",
+      "description": "CRA 2024 T1 Federal Tax (5000-S1) & Form ON428 with both surtax tiers and OHP",
+      "accessed": "2026-12-02"
+    },
+    "year": 2024,
+    "locale": "ca",
+    "inputs": {
+      "gross_annual_income": 150000,
+      "employment_type": "employed",
+      "province": "ON"
+    },
+    "expected": {
+      "federal_tax": 26353,
+      "provincial_tax": 15219,
+      "tax": 41573,
+      "cpp_employee": 4056,
+      "ei_employee": 1049,
+      "tolerance_abs": 5
+    },
+    "notes": "Taxable = 150,000 - 838 = 149,162. Fed = 55,867*15% + 55,866*20.5% + 37,429*26% - 3,210.69 = 26,353.43. ON gross = 51,446*5.05% + 51,448*9.15% + 46,268*11.16% = 12,469.02; ON NRTC = (12,399+3,217.50+1,049.12)*5.05% = 841.61; Basic ON = 11,627.41. Surtax = 20%*(11,627.41-5,554) + 36%*(11,627.41-7,108) = 2,841.67. OHP = 750. Total ON = 15,219.08."
+  },
+  {
+    "id": "ca_2024_qc_single_70k_employed",
+    "description": "Single Quebec employee, $70,000 gross, 2024 (Quebec Abatement, TP-1, QPP, QPIP)",
+    "source": {
+      "url": "https://www.revenuquebec.ca/en/citizens/income-tax-return/completing-your-income-tax-return/income-tax-rates/",
+      "description": "CRA 2024 T1 Federal Tax (5000-S1, 16.5% QC abatement) & Revenu Quebec TP-1 (Line 201 worker deduction, Line 248 enhanced QPP, Line 350 BPA) statutory hand-calculation",
+      "accessed": "2026-12-02"
+    },
+    "year": 2024,
+    "locale": "ca",
+    "inputs": {
+      "gross_annual_income": 70000,
+      "employment_type": "employed",
+      "province": "QC"
+    },
+    "expected": {
+      "federal_tax": 6561,
+      "provincial_tax": 7786,
+      "tax": 14347,
+      "cpp_employee": 4220,
+      "ei_employee": 834,
+      "tolerance_abs": 5
+    },
+    "notes": "QPP = (68,500-3,500)*6.40% = 4,160.00 (base 5.40% = 3,510.00; enhanced 1% = 650.00). QPP2 = (70,000-68,500)*4% = 60.00. Line 22215/248 deduction = 710.00. EI (QC) = 63,200*1.32% = 834.24. QPIP = 70,000*0.494% = 345.80. Fed taxable = 69,290; Fed basic = 55,867*15% + 13,423*20.5% - (15,705+1,433+3,510+834.24+345.80)*15% = 7,857.56; after 16.5% QC abatement = 6,561.06. QC TP-1: Line 201 worker deduction = min(70,000*6%, 1,380) = 1,380; QC taxable = 69,290 - 1,380 = 67,910; QC gross = 51,780*14% + 16,130*19% = 10,313.90; Line 350 BPA NRTC = 18,056*14% = 2,527.84; QC net = 7,786.06."
+  },
+  {
+    "id": "ca_2025_on_single_80k_employed",
+    "description": "Single Ontario employee, $80,000 gross, 2025 (14.5% blended lowest federal rate)",
+    "source": {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/canadian-income-tax-rates-individuals-current-previous-years.html",
+      "description": "CRA 2025 Federal Tax (14.5% bottom rate) & Form ON428 statutory hand-calculation",
+      "accessed": "2026-12-02"
+    },
+    "year": 2025,
+    "locale": "ca",
+    "inputs": {
+      "gross_annual_income": 80000,
+      "employment_type": "employed",
+      "province": "ON"
+    },
+    "expected": {
+      "federal_tax": 9552,
+      "provincial_tax": 4940,
+      "tax": 14492,
+      "cpp_employee": 4382,
+      "ei_employee": 1077,
+      "tolerance_abs": 5
+    },
+    "notes": "CPP = (71,300-3,500)*5.95% = 4,034.10 (base 3,356.10; enhanced 678.00). CPP2 = (80,000-71,300)*4% = 348.00. Line 22215 deduction = 1,026.00. EI = 65,700*1.64% = 1,077.48. Taxable = 78,974. Fed = 57,375*14.5% + 21,599*20.5% - (16,129+1,471+3,356.10+1,077.48)*14.5% = 12,747.17 - 3,194.87 = 9,552.30. ON = 52,886*5.05% + 26,088*9.15% - (12,747+3,356.10+1,077.48)*5.05% + OHP 750 = 4,190.18 + 750 = 4,940.18."
+  },
+  {
+    "id": "ca_2026_bc_single_65k_employed",
+    "description": "Single BC employee, $65,000 gross, 2026 (14.0% federal, 5.60% BC bottom rate)",
+    "source": {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/canadian-income-tax-rates-individuals-current-previous-years.html",
+      "description": "CRA 2026 Federal Tax (14.0% bottom rate) & BC Budget 2026 (5.60% bottom rate) statutory hand-calculation",
+      "accessed": "2026-12-02"
+    },
+    "year": 2026,
+    "locale": "ca",
+    "inputs": {
+      "gross_annual_income": 65000,
+      "employment_type": "employed",
+      "province": "BC"
+    },
+    "expected": {
+      "federal_tax": 6307,
+      "provincial_tax": 2930,
+      "tax": 9237,
+      "cpp_employee": 3659,
+      "ei_employee": 1060,
+      "tolerance_abs": 5
+    },
+    "notes": "CPP = (65,000-3,500)*5.95% = 3,659.25 (base 3,044.25; enhanced 615.00). EI = 65,000*1.63% = 1,059.50. Taxable = 64,385. Fed = 58,523*14% + 5,862*20.5% - (16,452+1,501+3,044.25+1,059.50)*14% = 9,394.93 - 3,087.95 = 6,306.99. BC = 50,363*5.6% + 14,022*7.7% - (13,216+3,044.25+1,059.50)*5.6% = 3,900.02 - 969.91 = 2,930.12."
+  },
+  {
+    "id": "ca_2026_nl_single_70k_employed",
+    "description": "Single Newfoundland and Labrador employee, $70,000 gross, 2026 (NL BPA $13,094)",
+    "source": {
+      "url": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/canadian-income-tax-rates-individuals-current-previous-years.html",
+      "description": "CRA 2026 Federal Tax & NL428 (2026 BPA $13,094) statutory hand-calculation",
+      "accessed": "2026-12-02"
+    },
+    "year": 2026,
+    "locale": "ca",
+    "inputs": {
+      "gross_annual_income": 70000,
+      "employment_type": "employed",
+      "province": "NL"
+    },
+    "expected": {
+      "federal_tax": 7278,
+      "provincial_tax": 5939,
+      "tax": 13217,
+      "cpp_employee": 3957,
+      "ei_employee": 1123,
+      "tolerance_abs": 5
+    },
+    "notes": "CPP = (70,000-3,500)*5.95% = 3,956.75 (base 3,291.75; enhanced 665.00). EI = 68,900*1.63% = 1,123.07. Taxable = 69,335. Fed = 58,523*14% + 10,812*20.5% - (16,452+1,501+3,291.75+1,123.07)*14% = 10,409.68 - 3,131.49 = 7,278.19. NL = 44,678*8.7% + 24,657*14.5% - (13,094+3,291.75+1,123.07)*8.7% = 7,462.25 - 1,523.27 = 5,938.98."
+  },
+  {
+    "id": "ca_2024_on_self_employed_80k",
+    "description": "Self-employed Ontario filer, $80,000 net business income, 2024 (Line 22200 & Line 31000 CPP/CPP2)",
+    "source": {
+      "url": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/archived-general-income-tax-benefit-package-2024/ontario.html",
+      "description": "CRA 2024 T1 Schedule 8 (self-employed CPP/CPP2), Form 5000-S1, and Form ON428 statutory hand-calculation",
+      "accessed": "2026-12-02"
+    },
+    "year": 2024,
+    "locale": "ca",
+    "inputs": {
+      "gross_annual_income": 80000,
+      "employment_type": "self_employed",
+      "province": "ON"
+    },
+    "expected": {
+      "federal_tax": 9486,
+      "provincial_tax": 4724,
+      "tax": 14210,
+      "cpp_employee": 8111,
+      "ei_employee": 0,
+      "tolerance_abs": 5
+    },
+    "notes": "Self-employed pays 2x CPP (7,735.00) + 2x CPP2 (376.00) = 8,111.00; EI = 0; CEA = 0. Line 31000 NRTC = employee half of base CPP = 3,217.50. Line 22200 deduction = employer half of base (3,217.50) + both halves enhanced (1,300.00) + both halves CPP2 (376.00) = 4,893.50. Taxable = 80,000 - 4,893.50 = 75,106.50. Fed = 55,867*15% + 19,239.50*20.5% - (15,705+3,217.50)*15% = 12,324.15 - 2,838.38 = 9,485.77. ON = 51,446*5.05% + 23,660.50*9.15% - (12,399+3,217.50)*5.05% + OHP 750 = 3,974.33 + 750 = 4,724.33."
+  }
+]
