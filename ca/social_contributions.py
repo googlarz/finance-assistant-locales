@@ -188,6 +188,17 @@ def calculate_social_contributions(gross: float, year: int, province: Optional[s
         cpp2_er = 0.0
 
     # 3. Employment Insurance (EI)
+    if is_qc:
+        ei_rate_ee = rules["ei_qc_employee_rate"]
+        ei_rate_er = rules["ei_qc_employer_rate"]
+        ei_max_ee = rules["ei_qc_max_employee_premium"]
+        ei_max_er = rules["ei_qc_max_employer_premium"]
+    else:
+        ei_rate_ee = rules["ei_employee_rate"]
+        ei_rate_er = rules["ei_employer_rate"]
+        ei_max_ee = rules["ei_max_employee_premium"]
+        ei_max_er = rules["ei_max_employer_premium"]
+
     if self_employed:
         # Standard self-employed filers are exempt from EI unless opted into special benefits
         ei_ee = 0.0
@@ -195,17 +206,6 @@ def calculate_social_contributions(gross: float, year: int, province: Optional[s
     else:
         ei_max_insurable = rules["ei_max_insurable"]
         insurable_earnings = min(gross, ei_max_insurable)
-        if is_qc:
-            ei_rate_ee = rules["ei_qc_employee_rate"]
-            ei_rate_er = rules["ei_qc_employer_rate"]
-            ei_max_ee = rules["ei_qc_max_employee_premium"]
-            ei_max_er = rules["ei_qc_max_employer_premium"]
-        else:
-            ei_rate_ee = rules["ei_employee_rate"]
-            ei_rate_er = rules["ei_employer_rate"]
-            ei_max_ee = rules["ei_max_employee_premium"]
-            ei_max_er = rules["ei_max_employer_premium"]
-
         ei_ee = min(round(insurable_earnings * ei_rate_ee, 2), ei_max_ee)
         ei_er = min(round(insurable_earnings * ei_rate_er, 2), ei_max_er)
 
@@ -245,9 +245,9 @@ def calculate_social_contributions(gross: float, year: int, province: Optional[s
             "amount": cpp_ee,
         },
         "ei": {
-            "rate": round(rules["ei_employee_rate"] + rules["ei_employer_rate"], 5),
-            "employee_share": rules["ei_employee_rate"],
-            "annual_max": rules["ei_max_employee_premium"],
+            "rate": round(ei_rate_ee + ei_rate_er, 5),
+            "employee_share": ei_rate_ee,
+            "annual_max": ei_max_ee,
             "amount": ei_ee,
         },
     }

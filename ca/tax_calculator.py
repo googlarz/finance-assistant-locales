@@ -77,6 +77,22 @@ def _apply_brackets(taxable_income: float, brackets: list[dict]) -> tuple[float,
     return max(0.0, tax), marginal_rate
 
 
+def _taper_bpa(
+    net_income: float,
+    bpa_max: float,
+    bpa_min: float,
+    taper_start: float,
+    taper_end: float,
+) -> float:
+    """Linearly taper a Basic Personal Amount between taper_start and taper_end."""
+    if net_income <= taper_start:
+        return bpa_max
+    if net_income >= taper_end:
+        return bpa_min
+    fraction = (net_income - taper_start) / (taper_end - taper_start)
+    return bpa_max - (fraction * (bpa_max - bpa_min))
+
+
 def _calculate_ontario_health_premium(taxable_income: float) -> float:
     """Calculate Ontario Health Premium (OHP) based on annual taxable income."""
     a = taxable_income
@@ -128,53 +144,59 @@ def calculate_tax(ctx: "LocaleContext | dict", year: int = None) -> dict:
 
     is_self_employed = ctx.employment_type in ("self_employed", "freelancer")
 
-    # ── Deductions from total income ─────────────────────────────────────
-    # Standard deductions: RRSP contribution, union dues, child care, etc.
-    extra = getattr(ctx, "extra", {}) or {}
-    rrsp_deduction = float(extra.get("rrsp_contribution") or 0.0)
-    union_dues = float(getattr(ctx, "union_dues", 0.0) or 0.0)
-    childcare_deduction = sum(float(ch.childcare_annual_cost or 0.0) for ch in getattr(ctx, "children", []))
-
-    total_deductions = rrsp_deduction + union_dues + childcare_deduction
-    taxable_income = max(0.0, total_income - total_deductions)
-
     # ── Social contributions ──────────────────────────────────────────────
     social = calculate_social_contributions(gross, resolved_year, province=province_code, self_employed=is_self_employed)
     cpp_employee = social["cpp_employee"] + social["cpp2_employee"]
     ei_employee = social["ei_employee"]
     qpip_employee = social.get("qpip_employee", 0.0)
 
+    # Split CPP/QPP into base NRTC (Line 30800/31000) vs enhanced deduction (Line 22215/22200)
+    # Enhanced first-tier rate is 1.00% (4.95% base / 5.95% total for CPP;
+    # 5.40% base / 6.40% total in 2024-2025 and 5.30% base / 6.30% total in 2026 for QPP).
+    # All CPP2/QPP2 contributions are deductible.
+    pension_total_rate = social["cpp"]["employee_share"]
+    pension_base_rate = max(0.0, pension_total_rate - 0.01)
+    base_cpp_contrib = social["cpp_employee"]
+    if not is_self_employed:
+        cpp_nrtc_base = round(base_cpp_contrib * (pension_base_rate / pension_total_rate), 2) if pension_total_rate > 0 else 0.0
+        cpp_enhanced_deduction = round((base_cpp_contrib - cpp_nrtc_base) + social["cpp2_employee"], 2)
+    else:
+        # Self-employed: employee half of base CPP/QPP is NRTC (Line 31000);
+        # employer half of base + both halves of enhanced + both halves of CPP2/QPP2 are deductible (Line 22200).
+        half_cpp = base_cpp_contrib / 2.0
+        cpp_nrtc_base = round(half_cpp * (pension_base_rate / pension_total_rate), 2) if pension_total_rate > 0 else 0.0
+        cpp_enhanced_deduction = round((base_cpp_contrib - cpp_nrtc_base) + social["cpp2_employee"], 2)
+
+    # ── Deductions from total income ─────────────────────────────────────
+    # Standard deductions: RRSP, FHSA, union dues, child care, enhanced CPP/QPP + CPP2/QPP2
+    extra = getattr(ctx, "extra", {}) or {}
+    rrsp_deduction = float(extra.get("rrsp_contribution") or 0.0)
+    fhsa_deduction = min(float(extra.get("fhsa_contribution") or 0.0), rules["fhsa_limit"])
+    union_dues = float(getattr(ctx, "union_dues", 0.0) or 0.0)
+    childcare_deduction = sum(float(ch.childcare_annual_cost or 0.0) for ch in getattr(ctx, "children", []))
+
+    total_deductions = rrsp_deduction + fhsa_deduction + union_dues + childcare_deduction + cpp_enhanced_deduction
+    taxable_income = max(0.0, total_income - total_deductions)
+
     # ── 1. Federal Tax Calculation ────────────────────────────────────────
     fed_brackets = rules["federal_brackets"]
     raw_fed_tax, fed_marginal = _apply_brackets(taxable_income, fed_brackets)
 
     # Federal Non-Refundable Tax Credits (NRTCs)
-    # Basic personal amount with taper
-    bpa_max = rules["federal_bpa_max"]
-    bpa_min = rules["federal_bpa_min"]
-    taper_start = rules["federal_bpa_taper_start"]
-    taper_end = rules["federal_bpa_taper_end"]
-
-    if total_income <= taper_start:
-        fed_bpa = bpa_max
-    elif total_income >= taper_end:
-        fed_bpa = bpa_min
-    else:
-        fraction = (total_income - taper_start) / (taper_end - taper_start)
-        fed_bpa = bpa_max - (fraction * (bpa_max - bpa_min))
+    # Basic personal amount with taper (based on net income, CRA Line 23600)
+    fed_bpa = _taper_bpa(
+        taxable_income,
+        rules["federal_bpa_max"],
+        rules["federal_bpa_min"],
+        rules["federal_bpa_taper_start"],
+        rules["federal_bpa_taper_end"],
+    )
 
     # Canada Employment Amount (CEA)
-    cea_amount = min(gross, rules.get("canada_employment_amount_max", 1433.0)) if not is_self_employed else 0.0
+    cea_amount = min(gross, rules["canada_employment_amount_max"]) if not is_self_employed else 0.0
 
-    # CPP and EI tax credits (base CPP rate 4.95% portion is eligible for NRTC)
-    base_cpp_contrib = social["cpp_employee"]
-    if not is_self_employed:
-        # Base employee contribution is 4.95/5.95 of the total CPP contribution
-        cpp_nrtc_base = min(base_cpp_contrib * (0.0495 / 0.0595), base_cpp_contrib)
-    else:
-        cpp_nrtc_base = min((base_cpp_contrib / 2.0) * (0.0495 / 0.0595), base_cpp_contrib / 2.0)
-
-    fed_nrtc_base = fed_bpa + cea_amount + cpp_nrtc_base + ei_employee
+    # Federal NRTCs: BPA + CEA + base CPP/QPP (Line 30800/31000) + EI (Line 31200) + QPIP (Line 31205, QC only)
+    fed_nrtc_base = fed_bpa + cea_amount + cpp_nrtc_base + ei_employee + qpip_employee
     fed_nrtc_rate = rules["federal_nrtc_rate"]
     fed_nrtc = fed_nrtc_base * fed_nrtc_rate
 
@@ -182,21 +204,48 @@ def calculate_tax(ctx: "LocaleContext | dict", year: int = None) -> dict:
 
     # Quebec Abatement: 16.5% of basic federal tax for Quebec residents
     if province_code == "QC":
-        abatement = basic_fed_tax * prov_rules.get("federal_abatement_rate", 0.165)
+        abatement_rate = prov_rules["federal_abatement_rate"]
+        abatement = basic_fed_tax * abatement_rate
         fed_tax = max(0.0, basic_fed_tax - abatement)
     else:
+        abatement_rate = 0.0
         abatement = 0.0
         fed_tax = basic_fed_tax
 
     # ── 2. Provincial Tax Calculation ─────────────────────────────────────
     prov_brackets = prov_rules["brackets"]
-    raw_prov_tax, prov_marginal = _apply_brackets(taxable_income, prov_brackets)
+    qc_worker_deduction = 0.0
+    if province_code == "QC":
+        # Revenu Quebec TP-1 Line 201 Deduction for Workers: 6% of eligible work income up to annual cap
+        qc_worker_deduction = min(total_income * 0.06, prov_rules["worker_deduction_max"])
+        prov_taxable_income = max(0.0, taxable_income - qc_worker_deduction)
+    else:
+        prov_taxable_income = taxable_income
 
-    prov_bpa = prov_rules.get("bpa", 12399.0)
-    prov_nrtc_rate = prov_rules.get("nrtc_rate", 0.0505)
+    raw_prov_tax, prov_marginal = _apply_brackets(prov_taxable_income, prov_brackets)
+
+    prov_bpa = prov_rules["bpa"]
+    bpa_taper = prov_rules.get("bpa_taper")
+    if bpa_taper:
+        prov_bpa = _taper_bpa(
+            prov_taxable_income,
+            prov_bpa,
+            bpa_taper["min"],
+            bpa_taper["start"],
+            bpa_taper["end"],
+        )
+    prov_nrtc_rate = prov_rules["nrtc_rate"]
 
     # Provincial NRTC base
-    prov_nrtc_base = prov_bpa + cpp_nrtc_base + ei_employee
+    # Revenu Quebec TP-1 Line 350 uses BPA only (EI/base QPP/QPIP are not separate QC NRTCs;
+    # enhanced QPP+QPP2 is already deducted on Line 248 via taxable_income).
+    # Yukon also mirrors the federal Canada Employment Amount.
+    if province_code == "QC":
+        prov_nrtc_base = prov_bpa
+    elif province_code == "YT":
+        prov_nrtc_base = prov_bpa + cea_amount + cpp_nrtc_base + ei_employee
+    else:
+        prov_nrtc_base = prov_bpa + cpp_nrtc_base + ei_employee
     prov_nrtc = prov_nrtc_base * prov_nrtc_rate
 
     basic_prov_tax = max(0.0, raw_prov_tax - prov_nrtc)
@@ -208,11 +257,11 @@ def calculate_tax(ctx: "LocaleContext | dict", year: int = None) -> dict:
     prov_tax_reduction = 0.0
 
     if province_code == "ON":
-        surtax_cfg = prov_rules.get("surtax", {})
-        t1 = surtax_cfg.get("threshold_1", 5554.0)
-        r1 = surtax_cfg.get("rate_1", 0.20)
-        t2 = surtax_cfg.get("threshold_2", 7108.0)
-        r2 = surtax_cfg.get("rate_2", 0.36)
+        surtax_cfg = prov_rules["surtax"]
+        t1 = surtax_cfg["threshold_1"]
+        r1 = surtax_cfg["rate_1"]
+        t2 = surtax_cfg["threshold_2"]
+        r2 = surtax_cfg["rate_2"]
 
         if basic_prov_tax > t2:
             on_surtax = (r1 * (basic_prov_tax - t1)) + (r2 * (basic_prov_tax - t2))
@@ -220,7 +269,7 @@ def calculate_tax(ctx: "LocaleContext | dict", year: int = None) -> dict:
             on_surtax = r1 * (basic_prov_tax - t1)
 
         # Ontario Tax Reduction
-        basic_red = prov_rules.get("tax_reduction", {}).get("basic", 286.0)
+        basic_red = prov_rules["tax_reduction"]["basic"]
         prov_tax_before_red = basic_prov_tax + on_surtax
         prov_tax_reduction = max(0.0, min(prov_tax_before_red, (2 * basic_red) - prov_tax_before_red))
 
@@ -230,10 +279,10 @@ def calculate_tax(ctx: "LocaleContext | dict", year: int = None) -> dict:
 
     elif province_code == "BC":
         # BC Tax Reduction
-        bc_red_cfg = prov_rules.get("tax_reduction", {})
-        max_red = bc_red_cfg.get("max_reduction", 547.0)
-        p_start = bc_red_cfg.get("phase_out_start", 24230.0)
-        p_rate = bc_red_cfg.get("phase_out_rate", 0.0356)
+        bc_red_cfg = prov_rules["tax_reduction"]
+        max_red = bc_red_cfg["max_reduction"]
+        p_start = bc_red_cfg["phase_out_start"]
+        p_rate = bc_red_cfg["phase_out_rate"]
 
         if taxable_income <= p_start:
             bc_red = min(basic_prov_tax, max_red)
@@ -248,20 +297,20 @@ def calculate_tax(ctx: "LocaleContext | dict", year: int = None) -> dict:
     # ── Totals, Effective Rate & Marginal Rate ────────────────────────────
     total_tax = round(fed_tax + prov_tax, 2)
     total_employee_deductions = total_tax + cpp_employee + ei_employee + qpip_employee
-    net_income = round(gross - total_employee_deductions, 2)
+    net_income = round(total_income - total_employee_deductions, 2)
 
-    effective_rate = round(total_tax / gross, 4) if gross > 0 else 0.0
+    effective_rate = round(total_tax / total_income, 4) if total_income > 0 else 0.0
 
     # Combined marginal rate
-    # Check if ON surtax or phase-outs apply at the margin
+    # Check if ON surtax or QC abatement apply at the margin
     combined_marginal = fed_marginal + prov_marginal
-    if province_code == "ON" and basic_prov_tax > prov_rules.get("surtax", {}).get("threshold_2", 7108.0):
+    if province_code == "ON" and basic_prov_tax > prov_rules["surtax"]["threshold_2"]:
         # 56% surtax on provincial marginal rate
-        combined_marginal = fed_marginal + (prov_marginal * 1.56)
-    elif province_code == "ON" and basic_prov_tax > prov_rules.get("surtax", {}).get("threshold_1", 5554.0):
-        combined_marginal = fed_marginal + (prov_marginal * 1.20)
+        combined_marginal = fed_marginal + (prov_marginal * (1.0 + prov_rules["surtax"]["rate_1"] + prov_rules["surtax"]["rate_2"]))
+    elif province_code == "ON" and basic_prov_tax > prov_rules["surtax"]["threshold_1"]:
+        combined_marginal = fed_marginal + (prov_marginal * (1.0 + prov_rules["surtax"]["rate_1"]))
     elif province_code == "QC":
-        combined_marginal = (fed_marginal * (1.0 - 0.165)) + prov_marginal
+        combined_marginal = (fed_marginal * (1.0 - abatement_rate)) + prov_marginal
 
     combined_marginal = round(combined_marginal, 4)
 
@@ -290,6 +339,7 @@ def calculate_tax(ctx: "LocaleContext | dict", year: int = None) -> dict:
         "breakdown": {
             "gross_income": round(gross, 2),
             "deductions": round(total_deductions, 2),
+            "cpp_enhanced_deduction": round(cpp_enhanced_deduction, 2),
             "taxable_income": round(taxable_income, 2),
             "federal_tax_gross": round(raw_fed_tax, 2),
             "federal_nrtc": round(fed_nrtc, 2),

@@ -1,8 +1,9 @@
 """
-Canadian validation: runs official CRA test cases against the CA locale engine.
+Canadian validation: runs statutory CRA / Revenu Quebec test cases against the CA locale engine.
 
-Sources: CRA publication T4127, Form 5000-S1 (Federal Tax), and provincial 428 schedules.
-Expected values are verified against CRA published rules and parameters.
+Sources: CRA Form 5000-S1 (Federal Tax), provincial Form 428 schedules,
+Revenu Quebec TP-1, and CRA Publication T4127 (Payroll Deductions Formulas).
+Expected values are independently calculated from the published statutory rules.
 """
 from __future__ import annotations
 

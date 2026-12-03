@@ -83,27 +83,36 @@ def generate_ca_claims(ctx: "LocaleContext | dict", year: int = None) -> list[di
 
     claims = []
 
-    # 1. Federal Basic Personal Amount (BPA) — non-refundable credit
+    # 1. Federal Basic Personal Amount (BPA) — non-refundable credit (tapered on net income)
+    extra = getattr(ctx, "extra", {}) or {}
+    rrsp_contr = float(extra.get("rrsp_contribution") or 0.0)
+    fhsa_limit = rules["fhsa_limit"]
+    fhsa_contr = float(extra.get("fhsa_contribution") or 0.0)
+    union_dues = float(getattr(ctx, "union_dues", 0.0) or 0.0)
+    childcare_total = sum(float(ch.childcare_annual_cost or 0.0) for ch in getattr(ctx, "children", []))
+    net_income_est = max(0.0, total_income - rrsp_contr - min(fhsa_contr, fhsa_limit) - union_dues - childcare_total)
+
     bpa_max = rules["federal_bpa_max"]
     bpa_min = rules["federal_bpa_min"]
     taper_start = rules["federal_bpa_taper_start"]
     taper_end = rules["federal_bpa_taper_end"]
 
-    if total_income <= taper_start:
+    if net_income_est <= taper_start:
         fed_bpa = bpa_max
-    elif total_income >= taper_end:
+    elif net_income_est >= taper_end:
         fed_bpa = bpa_min
     else:
-        fraction = (total_income - taper_start) / (taper_end - taper_start)
+        fraction = (net_income_est - taper_start) / (taper_end - taper_start)
         fed_bpa = bpa_max - (fraction * (bpa_max - bpa_min))
 
+    fed_nrtc_rate = rules["federal_nrtc_rate"]
     claims.append(_claim(
         "federal_basic_personal_amount",
         f"Federal Basic Personal Amount ({resolved_year})",
         "ready",
         fed_bpa,
         "Definitive",
-        f"Base personal non-refundable credit amount of ${fed_bpa:,.2f} applied at 15%/14% lowest federal rate.",
+        f"Base personal non-refundable credit amount of ${fed_bpa:,.2f} applied at the {fed_nrtc_rate * 100:.1f}% lowest federal rate.",
         category="non_refundable_credit",
         source_url="https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html",
     ))
@@ -226,28 +235,33 @@ def generate_ca_claims(ctx: "LocaleContext | dict", year: int = None) -> list[di
         ))
 
     # 8. Disability Tax Credit (Line 31600)
-    if getattr(ctx, "disability_grade", 0) > 0:
+    if (getattr(ctx, "disability_grade", 0) or 0) > 0:
+        dtc_amount = rules["disability_amount"]
+        dtc_tax_credit = dtc_amount * fed_nrtc_rate
         claims.append(_claim(
             "disability_tax_credit",
             "Disability Tax Credit (Line 31600)",
             "needs_evidence",
-            rules.get("indexation_factor", 0.0) * 10000 or 10000.0,
+            dtc_amount,
             "Likely",
-            "Requires approved CRA Form T2201 (Disability Tax Credit Certificate) on file with the CRA.",
+            (
+                f"Federal Disability Amount (Line 31600) of ${dtc_amount:,.2f} "
+                f"(${dtc_tax_credit:,.2f} federal tax reduction at {fed_nrtc_rate * 100:.1f}%). "
+                "Requires approved CRA Form T2201 (Disability Tax Credit Certificate) on file with the CRA."
+            ),
             category="non_refundable_credit",
             source_url="https://www.canada.ca/en/revenue-agency/services/tax/individuals/segments/tax-credits-deductions-persons-disabilities/disability-tax-credit.html",
         ))
 
     # 9. First Home Savings Account (FHSA) awareness
-    fhsa_contr = float(getattr(ctx, "extra", {}).get("fhsa_contribution") or 0.0)
     if fhsa_contr > 0:
         claims.append(_claim(
             "fhsa_deduction",
             "First Home Savings Account (FHSA) Deduction (Line 20805)",
             "ready",
-            min(fhsa_contr, 8000.0),
+            min(fhsa_contr, fhsa_limit),
             "Definitive",
-            f"Tax-deductible contribution to an FHSA up to $8,000 annual limit (${fhsa_contr:,.2f} contributed).",
+            f"Tax-deductible contribution to an FHSA up to ${fhsa_limit:,.0f} annual limit (${fhsa_contr:,.2f} contributed).",
             category="deduction",
             source_url="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account.html",
         ))

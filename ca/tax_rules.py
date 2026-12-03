@@ -94,7 +94,9 @@ TAX_YEAR_RULES = {
         "federal_bpa_taper_end": 246752.0,
         "federal_nrtc_rate": 0.15,
         "canada_employment_amount_max": 1433.0,
+        "disability_amount": 9872.0,
         "tfsa_limit": 7000.0,
+        "fhsa_limit": 8000.0,
         "rrsp_dollar_limit": 31560.0,
         "rrsp_earned_income_rate": 0.18,
         # Provincial rules
@@ -124,7 +126,7 @@ TAX_YEAR_RULES = {
                 ],
                 "bpa": 12580.0,
                 "nrtc_rate": 0.0506,
-                "tax_reduction": {"max_reduction": 547.0, "phase_out_start": 24230.0, "phase_out_rate": 0.0356},
+                "tax_reduction": {"max_reduction": 547.0, "phase_out_start": 24338.0, "phase_out_rate": 0.0356},
             },
             "MB": {
                 "name": "Manitoba",
@@ -239,6 +241,7 @@ TAX_YEAR_RULES = {
                 "bpa": 18056.0,
                 "nrtc_rate": 0.14,
                 "federal_abatement_rate": 0.165,
+                "worker_deduction_max": 1380.0,
                 "separate_filing": True,
             },
             "SK": {
@@ -261,6 +264,7 @@ TAX_YEAR_RULES = {
                     {"from": 500000.0, "to": None, "rate": 0.15},
                 ],
                 "bpa": 15705.0,
+                "bpa_taper": {"min": 14156.0, "start": 173205.0, "end": 246752.0},
                 "nrtc_rate": 0.064,
             },
         },
@@ -282,7 +286,9 @@ TAX_YEAR_RULES = {
         "federal_bpa_taper_end": 253414.0,
         "federal_nrtc_rate": 0.145,
         "canada_employment_amount_max": 1471.0,
+        "disability_amount": 10138.0,
         "tfsa_limit": 7000.0,
+        "fhsa_limit": 8000.0,
         "rrsp_dollar_limit": 32490.0,
         "rrsp_earned_income_rate": 0.18,
         "provinces": {
@@ -312,7 +318,7 @@ TAX_YEAR_RULES = {
                 ],
                 "bpa": 12932.0,
                 "nrtc_rate": 0.0506,
-                "tax_reduction": {"max_reduction": 562.0, "phase_out_start": 24900.0, "phase_out_rate": 0.0356},
+                "tax_reduction": {"max_reduction": 562.0, "phase_out_start": 25020.0, "phase_out_rate": 0.0356},
             },
             "MB": {
                 "name": "Manitoba",
@@ -322,6 +328,7 @@ TAX_YEAR_RULES = {
                     {"from": 100000.0, "to": None, "rate": 0.174},
                 ],
                 "bpa": 15780.0,
+                "bpa_taper": {"min": 0.0, "start": 200000.0, "end": 400000.0},
                 "nrtc_rate": 0.108,
             },
             "NB": {
@@ -427,6 +434,7 @@ TAX_YEAR_RULES = {
                 "bpa": 18571.0,
                 "nrtc_rate": 0.14,
                 "federal_abatement_rate": 0.165,
+                "worker_deduction_max": 1420.0,
                 "separate_filing": True,
             },
             "SK": {
@@ -449,6 +457,7 @@ TAX_YEAR_RULES = {
                     {"from": 500000.0, "to": None, "rate": 0.15},
                 ],
                 "bpa": 16129.0,
+                "bpa_taper": {"min": 14538.0, "start": 177882.0, "end": 253414.0},
                 "nrtc_rate": 0.064,
             },
         },
@@ -470,8 +479,10 @@ TAX_YEAR_RULES = {
         "federal_bpa_taper_end": 258482.0,
         "federal_nrtc_rate": 0.14,
         "canada_employment_amount_max": 1501.0,
+        "disability_amount": 10341.0,
         "tfsa_limit": 7000.0,
-        "rrsp_dollar_limit": 33140.0,
+        "fhsa_limit": 8000.0,
+        "rrsp_dollar_limit": 33810.0,
         "rrsp_earned_income_rate": 0.18,
         "provinces": {
             "AB": {
@@ -511,6 +522,7 @@ TAX_YEAR_RULES = {
                     {"from": 100000.0, "to": None, "rate": 0.174},
                 ],
                 "bpa": 15780.0,
+                "bpa_taper": {"min": 0.0, "start": 200000.0, "end": 400000.0},
                 "nrtc_rate": 0.108,
             },
             "NB": {
@@ -536,7 +548,7 @@ TAX_YEAR_RULES = {
                     {"from": 570638.0, "to": 1141275.0, "rate": 0.213},
                     {"from": 1141275.0, "to": None, "rate": 0.218},
                 ],
-                "bpa": 15000.0,
+                "bpa": 13094.0,
                 "nrtc_rate": 0.087,
             },
             "NS": {
@@ -610,14 +622,15 @@ TAX_YEAR_RULES = {
             "QC": {
                 "name": "Quebec",
                 "brackets": [
-                    {"from": 0.0, "to": 54320.0, "rate": 0.14},
-                    {"from": 54320.0, "to": 108625.0, "rate": 0.19},
-                    {"from": 108625.0, "to": 132180.0, "rate": 0.24},
-                    {"from": 132180.0, "to": None, "rate": 0.2575},
+                    {"from": 0.0, "to": 54345.0, "rate": 0.14},
+                    {"from": 54345.0, "to": 108680.0, "rate": 0.19},
+                    {"from": 108680.0, "to": 132245.0, "rate": 0.24},
+                    {"from": 132245.0, "to": None, "rate": 0.2575},
                 ],
-                "bpa": 18942.0,
+                "bpa": 18952.0,
                 "nrtc_rate": 0.14,
                 "federal_abatement_rate": 0.165,
+                "worker_deduction_max": 1450.0,
                 "separate_filing": True,
             },
             "SK": {
@@ -640,6 +653,7 @@ TAX_YEAR_RULES = {
                     {"from": 500000.0, "to": None, "rate": 0.15},
                 ],
                 "bpa": 16452.0,
+                "bpa_taper": {"min": 14829.0, "start": 181440.0, "end": 258482.0},
                 "nrtc_rate": 0.064,
             },
         },
